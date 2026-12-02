@@ -1,0 +1,39 @@
+name: LLM evals
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * *"        # nightly: catches drift when NO code changed
+  workflow_dispatch:
+    inputs:
+      simulate_drift:
+        description: "Demo only: simulate the provider changing behaviour"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  MODEL: gemini-3.1-flash-lite  # the PINNED model (stable ID); change it only via a PR
+  SIMULATE_DRIFT: ${{ inputs.simulate_drift && '1' || '0' }}
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run evals (fails the pipeline if accuracy < threshold)
+        run: python evals/run_evals.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results
+          path: results.json

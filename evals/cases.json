@@ -1,0 +1,44 @@
+[
+  {
+    "text": "I was charged twice for my subscription this month.",
+    "expected": "billing"
+  },
+  {
+    "text": "Please refund the invoice from last week, the amount is wrong.",
+    "expected": "billing"
+  },
+  {
+    "text": "The app crashes every time I open the settings page.",
+    "expected": "bug"
+  },
+  {
+    "text": "Clicking Export gives me a blank file instead of my data.",
+    "expected": "bug"
+  },
+  {
+    "text": "It would be great if you added dark mode.",
+    "expected": "feature_request"
+  },
+  {
+    "text": "Can you add support for exporting to PDF?",
+    "expected": "feature_request"
+  },
+  {
+    "text": "I forgot my password and the reset email never arrives.",
+    "expected": "account_access"
+  },
+  {
+    "text": "My account is locked after too many login attempts.",
+    "expected": "account_access"
+  },
+  {
+    "text": "I cannot sign in with my university email anymore.",
+    "expected": "account_access"
+  },
+  {
+    "text": "What are your opening hours for phone support?",
+    "expected": "other"
+  },
+  { "text": "Do you have an office in Casablanca?", "expected": "other" },
+  { "text": "Thanks, the new update looks nice!", "expected": "other" }
+]

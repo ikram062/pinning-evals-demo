@@ -54,14 +54,17 @@ def _call(text: str) -> str:
     return "".join(p.get("text", "") for p in parts).strip()
 
 
-def classify_raw(text: str, retries: int = 3) -> str:
-    """Call the model; on a free-tier rate limit (429) wait and retry."""
+RETRY_STATUSES = {429, 500, 503}  # rate limit, server error, overloaded: usually temporary
+
+
+def classify_raw(text: str, retries: int = 5) -> str:
+    """Call the model; on a temporary error wait a bit longer each time and retry."""
     for attempt in range(retries):
         try:
             return _call(text)
         except ApiError as e:
-            if e.status == 429 and attempt < retries - 1:
-                time.sleep(20)
+            if e.status in RETRY_STATUSES and attempt < retries - 1:
+                time.sleep(10 * (attempt + 1))  # 10s, 20s, 30s, 40s
                 continue
             raise
 

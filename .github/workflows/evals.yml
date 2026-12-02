@@ -3,7 +3,7 @@ name: LLM evals
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [master]
   schedule:
     - cron: "0 6 * * *"        # nightly: catches drift when NO code changed
   workflow_dispatch:
